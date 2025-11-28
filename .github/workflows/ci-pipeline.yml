@@ -1,0 +1,31 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v2
+
+    - name: Set up Python
+      uses: actions/setup-python@v2
+      with:
+        python-version: '3.9'
+
+    - name: Install Dependencies
+      run: |
+        pip install -r requirements.txt
+
+    - name: Verify Code Syntax
+      run: |
+        python -m compileall app.py
+
+    - name: Build Docker Image
+      run: |
+        docker build -t mybillbook-app .
+        echo "✅ Docker Image Built Successfully in the Cloud!"
